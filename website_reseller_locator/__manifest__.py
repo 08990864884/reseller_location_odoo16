@@ -2,6 +2,7 @@
     "name": "Website Reseller Locator",
     "version": "16.0.1.0.0",
     "category": "Website/Website",
+    "author": "Abdurrachman Basurroh",
     "summary": "Cari reseller terdekat berdasarkan lokasi pengunjung website",
     "license": "LGPL-3",
     "depends": ["website", "base_geolocalize", "contact_address_autocomplete"],
