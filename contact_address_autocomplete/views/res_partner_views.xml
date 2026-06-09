@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_capture_store_gps" model="ir.actions.client">
+        <field name="name">Ambil GPS Toko</field>
+        <field name="tag">contact_address_autocomplete.capture_store_gps</field>
+    </record>
+
+    <record id="view_partner_form_address_autocomplete" model="ir.ui.view">
+        <field name="name">res.partner.form.address.autocomplete</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='street2']" position="after">
+                <field name="address_village"
+                       placeholder="Kelurahan/Desa"
+                       class="o_address_street"/>
+                <field name="address_district"
+                       placeholder="Kecamatan"
+                       class="o_address_street"/>
+                <field name="address_geocode_accuracy"
+                       class="o_address_street"
+                       attrs="{'invisible': [('address_geocode_accuracy', '=', False)]}"/>
+                <field name="address_gps_accuracy"
+                       class="o_address_street"
+                       attrs="{'invisible': [('address_geocode_accuracy', '!=', 'gps')]}"/>
+            </xpath>
+            <xpath expr="//div[@name='partner_address_country']" position="after">
+                <field name="auto_complete_address"/>
+                <button name="action_complete_address_from_street"
+                        type="object"
+                        string="Lengkapi Alamat &amp; Koordinat"
+                        icon="fa-map-marker"
+                        class="btn-link px-0"
+                        attrs="{'invisible': [('street', 'in', [False, ''])]}"/>
+                <separator string="Titik Toko Presisi"/>
+                <field name="address_location_input"
+                       placeholder="-7.985100,112.624700 atau link Google Maps"/>
+                <button name="action_apply_store_pin"
+                        type="object"
+                        string="Gunakan Pin / Koordinat"
+                        icon="fa-map-pin"
+                        class="btn-primary"
+                        attrs="{'invisible': [('address_location_input', 'in', [False, ''])]}"/>
+                <button name="%(action_capture_store_gps)d"
+                        type="action"
+                        string="Ambil GPS di Lokasi Toko"
+                        icon="fa-crosshairs"
+                        class="btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+.o_reseller_locator {
+    min-height: 68vh;
+    background:
+        radial-gradient(circle at 10% 20%, rgba($primary, 0.10), transparent 28rem),
+        linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+
+    .js_find_nearest_reseller {
+        min-width: 15rem;
+    }
+
+    .o_reseller_status:empty {
+        display: none;
+    }
+
+    .o_reseller_card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+    }
+}

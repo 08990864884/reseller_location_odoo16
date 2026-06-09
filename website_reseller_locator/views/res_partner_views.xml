@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_reseller_locator" model="ir.ui.view">
+        <field name="name">res.partner.form.reseller.locator</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Reseller Website" name="reseller_website">
+                    <group>
+                        <group string="Status">
+                            <field name="is_reseller"/>
+                            <field name="reseller_whatsapp"
+                                   attrs="{'invisible': [('is_reseller', '=', False)]}"
+                                   placeholder="628123456789"/>
+                        </group>
+                        <group string="Lokasi">
+                            <field name="partner_latitude"
+                                   attrs="{'required': [('is_reseller', '=', True)]}"/>
+                            <field name="partner_longitude"
+                                   attrs="{'required': [('is_reseller', '=', True)]}"/>
+                            <button name="geo_localize"
+                                    type="object"
+                                    string="Hitung dari Alamat"
+                                    icon="fa-map-marker"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('is_reseller', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <group attrs="{'invisible': [('is_reseller', '=', False)]}">
+                        <field name="reseller_public_note"
+                               placeholder="Contoh: Menjual seluruh produk dan buka Senin-Sabtu 08.00-17.00."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_search_reseller_locator" model="ir.ui.view">
+        <field name="name">res.partner.search.reseller.locator</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter name="reseller" string="Reseller" domain="[('is_reseller', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
